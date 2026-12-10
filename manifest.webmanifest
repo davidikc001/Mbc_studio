@@ -1,0 +1,14 @@
+{
+  "name": "MBC Studio — Slide Publisher",
+  "short_name": "MBC Studio",
+  "description": "Organise seasons, episodes and parts, then create and export MBC slides.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090611",
+  "theme_color": "#090611",
+  "icons": [
+    {"src":"icons/mbc-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}
+  ]
+}
