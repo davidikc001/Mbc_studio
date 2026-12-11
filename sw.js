@@ -1,5 +1,5 @@
 const CACHE_NAME = 'mbc-studio-v2';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icons/mbc-icon.svg'];
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './mbc-icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
 });
