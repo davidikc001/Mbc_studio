@@ -4,9 +4,9 @@ const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './images/mbc-icon.svg',
-  './images/mbc-icon-192.png',
-  './images/mbc-icon-512.png'
+  './mbc-icon.svg',
+  './mbc-icon-192.png',
+  './mbc-icon-512.png'
 ];
 
 self.addEventListener('install', event => {
