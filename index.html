@@ -111,4 +111,11 @@ $('newSlide').onclick=()=>{collectSlide();part().slides.push(defaultSlide());cur
 $('duplicateSlide').onclick=()=>{collectSlide();part().slides.splice(currentSlide+1,0,JSON.parse(JSON.stringify(slide())));currentSlide++;renderSlideNav();loadSlide();savePartOnly();showToast('Slide duplicated.')};
 $('deleteSlide').onclick=()=>{if(part().slides.length===1){showToast('A part must contain at least one slide.');return}confirmDelete('Delete this slide?',()=>{part().slides.splice(currentSlide,1);currentSlide=Math.max(0,currentSlide-1);renderSlideNav();loadSlide();savePartOnly()})};
 $('moveLeft').onclick=()=>moveSlide(-1);$('moveRight').onclick=()=>moveSlide(1);function moveSlide(d){collectSlide();const j=currentSlide+d;if(j<0||j>=part().slides.length)return;[part().slides[currentSlide],part().slides[j]]=[part().slides[j],part().slides[currentSlide]];currentSlide=j;renderSlideNav();loadSlide();savePartOnly()}
-$('export
+$('exportOne').onclick=()=>{collectSlide();exportSlide(currentSlide)};$('exportAll').onclick=()=>{collectSlide();exportAll()};
+function backup(){const blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mbc-studio-backup.json';a.click();URL.revokeObjectURL(a.href);showToast('Backup file created.')}
+$('backupBtn').onclick=$('sideBackup').onclick=backup;$('restoreBtn').onclick=()=>$('restoreInput').click();$('restoreInput').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.projects))throw Error();if(confirm('Restore this backup? It will replace the projects currently saved in this browser.')){db=data;save();showToast('Backup restored.')}}catch(err){showToast('That backup file is not valid.')}e.target.value=''};
+renderDashboard();renderSideProjects();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</body></html>
